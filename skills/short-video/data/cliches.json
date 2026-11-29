@@ -1,0 +1,148 @@
+{
+  "_comment": "Patterns are regular expressions matched case-insensitively. They flag wording, they do not score it.",
+  "greeting": [
+    "^\\W*(всем\\s+)?(привет|здравствуй\\w*|доброго\\s+времени|добрый\\s+(день|вечер)|приветствую)",
+    "^\\W*(друзья|ребята|дорогие\\s+друзья)\\b",
+    "\\b(в|на)\\s+этом\\s+(видео|ролике|выпуске)\\b",
+    "\\bсегодня\\s+я\\s+(расскажу|покажу|хочу\\s+рассказать)",
+    "^\\W*(hey|hi|hello|what'?s\\s+up|welcome(\\s+back)?)\\b",
+    "\\b(in|on)\\s+this\\s+(video|reel|short)\\b",
+    "\\btoday\\s+(i'?ll|i\\s+will|i'?m\\s+going\\s+to|we'?re\\s+going\\s+to)\\b"
+  ],
+  "cta": [
+    {
+      "key": "subscribe",
+      "p": "\\b(подпиши(сь|тесь)|подписывай(ся|тесь)|subscribe|follow\\s+(me|for|us)|hit\\s+follow)"
+    },
+    {
+      "key": "like",
+      "p": "\\b(постав(ь|ьте)\\s+лайк|лайкни(те)?|жми(те)?\\s+лайк|smash\\s+the\\s+like|drop\\s+a\\s+like|(hit|tap)\\s+(the\\s+)?like|like\\s+(this|the)\\s+(video|reel|short))"
+    },
+    {
+      "key": "comment",
+      "p": "\\b(напиши(те)?\\s+в\\s+коммент\\w*|комментируй(те)?|пиши(те)?\\s+в\\s+коммент\\w*|leave\\s+a\\s+comment|comment\\s+below|tell\\s+me\\s+in\\s+the\\s+comments)"
+    },
+    {
+      "key": "share",
+      "p": "\\b(отправ(ь|ьте)\\s+(другу|друзьям|коллеге)|поделись|поделитесь|share\\s+(this|it)\\s+with)"
+    },
+    {
+      "key": "save",
+      "p": "\\b(сохрани(те)?\\b|сохраняй(те)?\\b|save\\s+(this|it)\\s+for\\s+later)"
+    },
+    {
+      "key": "link",
+      "p": "\\b(ссылк\\w*\\s+(в\\s+(шапке|профиле|описании|комментариях|био|телеграм\\w*)|под\\s+видео)|переходи(те)?\\s+по|link\\s+in\\s+(bio|description|comments)|click\\s+the\\s+link|tap\\s+the\\s+link)"
+    }
+  ],
+  "cliches": [
+    {
+      "p": "в\\s+настоящее\\s+время",
+      "note": "канцелярит: «сейчас»"
+    },
+    {
+      "p": "в\\s+рамках",
+      "note": "канцелярит: обычно можно сказать проще"
+    },
+    {
+      "p": "\\bосуществля\\w+",
+      "note": "канцелярит: «делать»"
+    },
+    {
+      "p": "\\bявляется\\b",
+      "note": "канцелярит: «это» или тире"
+    },
+    {
+      "p": "в\\s+целях",
+      "note": "канцелярит: «чтобы»"
+    },
+    {
+      "p": "таким\\s+образом",
+      "note": "штамп-связка: чаще можно убрать"
+    },
+    {
+      "p": "на\\s+сегодняшний\\s+день",
+      "note": "штамп: «сейчас»"
+    },
+    {
+      "p": "как\\s+известно",
+      "note": "штамп: если известно, это не новость"
+    },
+    {
+      "p": "не\\s+секрет,?\\s+что",
+      "note": "штамп-вступление без содержания"
+    },
+    {
+      "p": "в\\s+современном\\s+мире",
+      "note": "штамп-вступление без содержания"
+    },
+    {
+      "p": "давайте\\s+разбер(ё|е)мся",
+      "note": "штамп-вступление: сразу к сути"
+    },
+    {
+      "p": "а\\s+теперь\\s+самое\\s+интересное",
+      "note": "штамп: обещание вместо содержания"
+    },
+    {
+      "p": "без\\s+лишних\\s+слов",
+      "note": "штамп: сказано лишних слов"
+    },
+    {
+      "p": "не\\s+переключайтесь",
+      "note": "штамп-удержание"
+    },
+    {
+      "p": "это\\s+просто\\s+бомба",
+      "note": "штамп-оценка без конкретики"
+    },
+    {
+      "p": "\\bуникальн\\w+",
+      "note": "оценка без конкретики"
+    },
+    {
+      "p": "\\bреволюционн\\w+",
+      "note": "оценка без конкретики"
+    },
+    {
+      "p": "in\\s+today'?s\\s+(video|world)",
+      "note": "cliché opener, no content"
+    },
+    {
+      "p": "without\\s+further\\s+ado",
+      "note": "cliché: the ado is the filler"
+    },
+    {
+      "p": "let'?s\\s+dive\\s+(in|into)",
+      "note": "cliché transition"
+    },
+    {
+      "p": "game[\\s-]?changer",
+      "note": "evaluation without a specific"
+    },
+    {
+      "p": "at\\s+the\\s+end\\s+of\\s+the\\s+day",
+      "note": "filler"
+    },
+    {
+      "p": "in\\s+this\\s+day\\s+and\\s+age",
+      "note": "cliché opener"
+    },
+    {
+      "p": "it\\s+goes\\s+without\\s+saying",
+      "note": "filler: then do not say it"
+    },
+    {
+      "p": "stay\\s+tuned",
+      "note": "cliché retention line"
+    },
+    {
+      "p": "\\brevolutionary\\b",
+      "note": "evaluation without a specific"
+    },
+    {
+      "p": "\\bunlock\\s+(the|your)\\b",
+      "note": "marketing cliché"
+    }
+  ]
+}

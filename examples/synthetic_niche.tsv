@@ -1,0 +1,56 @@
+# СИНТЕТИЧЕСКИЕ ДАННЫЕ: аккаунты и хуки выдуманы для примера.
+account	views	hook	url	published	duration
+alpha	105 917	Как сэкономить 5 тысяч на подписках	https://example.invalid/alpha/0	2026-01-05	54
+alpha	25 027	Why your phone dies at 20%	https://example.invalid/alpha/1	2026-01-06	53
+alpha	45 404	How to cut your bill in half	https://example.invalid/alpha/2	2026-01-07	45
+alpha	18 315	Никто не говорит, что тариф дороже	https://example.invalid/alpha/3	2026-01-08	22
+alpha	31 082	Я потерял 3000 рублей из-за одной настройки	https://example.invalid/alpha/4	2026-01-09	60
+alpha	21 640	Это лучше, чем платный аналог	https://example.invalid/alpha/5	2026-01-10	16
+alpha	25 195	Никто не говорит, что тариф дороже	https://example.invalid/alpha/6	2026-01-11	27
+alpha	48 731	Почему вы не должны хранить пароли в браузере?	https://example.invalid/alpha/7	2026-01-12	53
+alpha	31 807	Это лучше, чем платный аналог	https://example.invalid/alpha/8	2026-01-13	50
+alpha	20 099	Это лучше, чем платный аналог	https://example.invalid/alpha/9	2026-01-14	16
+beta	27 218	Это лучше, чем платный аналог	https://example.invalid/beta/0	2026-01-05	40
+beta	15 999	Это лучше, чем платный аналог	https://example.invalid/beta/1	2026-01-06	25
+beta	149 005	Stop charging overnight	https://example.invalid/beta/2	2026-01-07	18
+beta	86 483	Stop charging overnight	https://example.invalid/beta/3	2026-01-08	47
+beta	160 983	Stop charging overnight	https://example.invalid/beta/4	2026-01-09	17
+beta	40 807	Как сэкономить 5 тысяч на подписках	https://example.invalid/beta/5	2026-01-10	42
+beta	12 403	Это лучше, чем платный аналог	https://example.invalid/beta/6	2026-01-11	17
+beta	65 022	Why your phone dies at 20%	https://example.invalid/beta/7	2026-01-12	40
+beta	73 965	Как сэкономить 5 тысяч на подписках	https://example.invalid/beta/8	2026-01-13	42
+beta	74 485	Это лучше, чем платный аналог	https://example.invalid/beta/9	2026-01-14	40
+gamma	8 835	Как сэкономить 5 тысяч на подписках	https://example.invalid/gamma/0	2026-01-05	51
+gamma	82 266	Почему вы не должны хранить пароли в браузере?	https://example.invalid/gamma/1	2026-01-06	59
+gamma	61 299	Stop charging overnight	https://example.invalid/gamma/2	2026-01-07	23
+gamma	114 358	Why your phone dies at 20%	https://example.invalid/gamma/3	2026-01-08	46
+gamma	47 559	Stop charging overnight	https://example.invalid/gamma/4	2026-01-09	47
+gamma	73 744	Я потерял 3000 рублей из-за одной настройки	https://example.invalid/gamma/5	2026-01-10	30
+gamma	79 786	Как сэкономить 5 тысяч на подписках	https://example.invalid/gamma/6	2026-01-11	44
+gamma	34 271	Почему вы не должны хранить пароли в браузере?	https://example.invalid/gamma/7	2026-01-12	27
+gamma	5 277	Stop charging overnight	https://example.invalid/gamma/8	2026-01-13	24
+gamma	42 576	How to cut your bill in half	https://example.invalid/gamma/9	2026-01-14	45
+delta	35 385	Как сэкономить 5 тысяч на подписках	https://example.invalid/delta/0	2026-01-05	19
+delta	34 103	How to cut your bill in half	https://example.invalid/delta/1	2026-01-06	53
+delta	7 517	Я потерял 3000 рублей из-за одной настройки	https://example.invalid/delta/2	2026-01-07	27
+delta	40 736	Почему вы не должны хранить пароли в браузере?	https://example.invalid/delta/3	2026-01-08	39
+delta	77 944	Why your phone dies at 20%	https://example.invalid/delta/4	2026-01-09	58
+delta	79 015	Why your phone dies at 20%	https://example.invalid/delta/5	2026-01-10	55
+delta	76 033	Я потерял 3000 рублей из-за одной настройки	https://example.invalid/delta/6	2026-01-11	30
+delta	324 579	How to cut your bill in half	https://example.invalid/delta/7	2026-01-12	60
+delta	190 145	Stop charging overnight	https://example.invalid/delta/8	2026-01-13	42
+delta	37 257	I tried 5 budget laptops	https://example.invalid/delta/9	2026-01-14	41
+eps	19 315	Why your phone dies at 20%	https://example.invalid/eps/0	2026-01-05	15
+eps	10 832	Как сэкономить 5 тысяч на подписках	https://example.invalid/eps/1	2026-01-06	60
+eps	178 527	Вышло обновление, которое ломает старые телефоны	https://example.invalid/eps/2	2026-01-07	16
+eps	73 375	Как сэкономить 5 тысяч на подписках	https://example.invalid/eps/3	2026-01-08	50
+eps	15 786	How to cut your bill in half	https://example.invalid/eps/4	2026-01-09	53
+eps	274 205	I tried 5 budget laptops	https://example.invalid/eps/5	2026-01-10	23
+eps	30 482	Why your phone dies at 20%	https://example.invalid/eps/6	2026-01-11	16
+eps	57 072	Я потерял 3000 рублей из-за одной настройки	https://example.invalid/eps/7	2026-01-12	17
+eps	116 381	Не делайте так с ноутбуком	https://example.invalid/eps/8	2026-01-13	19
+eps	12 646	I tried 5 budget laptops	https://example.invalid/eps/9	2026-01-14	57
+zeta	82 625	I tried 5 budget laptops	https://example.invalid/zeta/0	2026-01-05	44
+zeta	37 056	I tried 5 budget laptops	https://example.invalid/zeta/1	2026-01-06	36
+zeta	419 366	Не делайте так с ноутбуком	https://example.invalid/zeta/2	2026-01-07	41
+zeta	177 143	Никто не говорит, что тариф дороже	https://example.invalid/zeta/3	2026-01-08	24

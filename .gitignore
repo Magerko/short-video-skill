@@ -1,0 +1,34 @@
+# Allow-list style: anything that may hold user data is ignored by extension
+# (case-insensitive), then only synthetic examples and skill data are let back in.
+*.[tT][sS][vV]
+*.[cC][sS][vV]
+*.[xX][lL][sS]*
+*.[oO][dD][sS]
+*.[zZ][iI][pP]
+*.[7][zZ]
+*.[rR][aA][rR]
+*.[gG][zZ]
+*.[tT][aA][rR]
+*.[pP][nN][gG]
+*.[jJ][pP]*[gG]
+*.[wW][eE][bB][pP]
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.[jJ][sS][oO][nN]
+*.[tT][xX][tT]
+*.[bB][aA][kK]
+.env*
+*.[eE][nN][vV]
+*[pP][rR][oO][fF][iI][lL][eE]*.[mM][dD]
+__pycache__/
+*.[pP][yY][cC]
+.svz-*
+
+!skills/short-video/data/*.json
+!examples/synthetic_stats.tsv
+!examples/synthetic_niche.tsv
+!examples/synthetic_whisper.json
+!examples/script_ru.txt
+!examples/script_en.txt
+!examples/caption.txt
+!examples/profile.example.md

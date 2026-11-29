@@ -1,0 +1,27 @@
+# Same allow-list for a copy of the skill that lives outside the repository
+# (for example in ~/.claude/skills): user data placed next to the scripts stays out of git.
+*.[tT][sS][vV]
+*.[cC][sS][vV]
+*.[xX][lL][sS]*
+*.[oO][dD][sS]
+*.[zZ][iI][pP]
+*.[7][zZ]
+*.[rR][aA][rR]
+*.[gG][zZ]
+*.[tT][aA][rR]
+*.[pP][nN][gG]
+*.[jJ][pP]*[gG]
+*.[wW][eE][bB][pP]
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.[jJ][sS][oO][nN]
+*.[tT][xX][tT]
+*.[bB][aA][kK]
+.env*
+*.[eE][nN][vV]
+*[pP][rR][oO][fF][iI][lL][eE]*.[mM][dD]
+__pycache__/
+*.[pP][yY][cC]
+.svz-*
+
+!data/*.json

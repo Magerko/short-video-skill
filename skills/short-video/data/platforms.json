@@ -1,0 +1,598 @@
+{
+  "checked": "2026-11-29",
+  "_comment": "value=null means the fact is not officially stated or not found. Every non-null value has a url; source_date is null when the page does not show a date. Safe-zone numbers are official for ads only.",
+  "derived": {
+    "common": {
+      "name": "Общая консервативная зона (пересечение трёх рекламных зон)",
+      "facts": {
+        "safe_zone_top_px": {
+          "value": 288,
+          "unit": "px",
+          "status": "derived",
+          "applies_to": "ads",
+          "url": null,
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "получено нами: максимум из верхних зон трёх платформ; получено нами из рекламных шаблонов TikTok, Instagram, YouTube; органика не регламентирована"
+        },
+        "safe_zone_bottom_px": {
+          "value": 672,
+          "unit": "px",
+          "status": "derived",
+          "applies_to": "ads",
+          "url": null,
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "получено нами: максимум из нижних зон Reels и YouTube; у TikTok 660"
+        },
+        "safe_zone_left_px": {
+          "value": 120,
+          "unit": "px",
+          "status": "derived",
+          "applies_to": "ads",
+          "url": null,
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "получено нами: максимум из левых зон (TikTok 120)"
+        },
+        "safe_zone_right_px": {
+          "value": 192,
+          "unit": "px",
+          "status": "derived",
+          "applies_to": "ads",
+          "url": null,
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "получено нами: максимум из правых зон (YouTube 192)"
+        },
+        "safe_zone_right_lower_px": {
+          "value": 300,
+          "unit": "px",
+          "status": "derived",
+          "applies_to": "ads",
+          "url": null,
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "получено нами: TikTok: справа 300 ниже y=840"
+        },
+        "safe_zone_right_lower_from_y_px": {
+          "value": 840,
+          "unit": "px",
+          "status": "derived",
+          "applies_to": "ads",
+          "url": null,
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "получено нами: граница из шаблона TikTok"
+        }
+      }
+    }
+  },
+  "platforms": {
+    "tiktok": {
+      "name": "TikTok",
+      "facts": {
+        "safe_zone_top_px": {
+          "value": 240,
+          "unit": "px",
+          "status": "official",
+          "applies_to": "ads",
+          "url": "https://ads.tiktok.com/help/article/tiktok-auction-in-feed-ads?lang=en",
+          "source_date": "2026-06",
+          "checked": "2026-11-29",
+          "note": "рекламный шаблон In-Feed (стандарт, LTR) на 1080x1920"
+        },
+        "safe_zone_bottom_px": {
+          "value": 660,
+          "unit": "px",
+          "status": "official",
+          "applies_to": "ads",
+          "url": "https://ads.tiktok.com/help/article/tiktok-auction-in-feed-ads?lang=en",
+          "source_date": "2026-06",
+          "checked": "2026-11-29",
+          "note": "рекламный шаблон In-Feed; с якорем и подписью в 4 строки низ до 1014 px"
+        },
+        "safe_zone_left_px": {
+          "value": 120,
+          "unit": "px",
+          "status": "official",
+          "applies_to": "ads",
+          "url": "https://ads.tiktok.com/help/article/tiktok-auction-in-feed-ads?lang=en",
+          "source_date": "2026-06",
+          "checked": "2026-11-29",
+          "note": "рекламный шаблон In-Feed"
+        },
+        "safe_zone_right_px": {
+          "value": 120,
+          "unit": "px",
+          "status": "official",
+          "applies_to": "ads",
+          "url": "https://ads.tiktok.com/help/article/tiktok-auction-in-feed-ads?lang=en",
+          "source_date": "2026-06",
+          "checked": "2026-11-29",
+          "note": "рекламный шаблон In-Feed; ниже y=840 справа 300 px (см. safe_zone_right_lower_px)"
+        },
+        "safe_zone_right_lower_px": {
+          "value": 300,
+          "unit": "px",
+          "status": "derived",
+          "applies_to": "ads",
+          "url": "https://ads.tiktok.com/help/article/tiktok-auction-in-feed-ads?lang=en",
+          "source_date": "2026-06",
+          "checked": "2026-11-29",
+          "note": "отступ справа в нижней части кадра, начиная с y из safe_zone_right_lower_from_y_px"
+        },
+        "safe_zone_right_lower_from_y_px": {
+          "value": 840,
+          "unit": "px",
+          "status": "derived",
+          "applies_to": "ads",
+          "url": "https://ads.tiktok.com/help/article/tiktok-auction-in-feed-ads?lang=en",
+          "source_date": "2026-06",
+          "checked": "2026-11-29",
+          "note": "пересчёт шаблона 720x1280 в 1080x1920"
+        },
+        "caption_max_chars": {
+          "value": 2200,
+          "unit": "chars",
+          "status": "official",
+          "applies_to": "organic",
+          "url": "https://developers.tiktok.com/doc/content-posting-api-reference-direct-post",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "лимит подписи через Content Posting API (единицы UTF-16); лимит в самом приложении официально не указан, «4000» — неподтверждённое мнение"
+        },
+        "caption_visible_chars": {
+          "value": null,
+          "unit": null,
+          "status": "unconfirmed",
+          "applies_to": "both",
+          "url": null,
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "для органики не найдено (в рекламе Spark показывается до 4 строк подписи)"
+        },
+        "caption_max_chars_in_app": {
+          "value": 4000,
+          "unit": "chars",
+          "status": "unconfirmed",
+          "applies_to": "organic",
+          "url": null,
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "расхожее мнение; официальной страницы не найдено"
+        },
+        "hashtags_max": {
+          "value": 5,
+          "unit": "count",
+          "status": "unconfirmed",
+          "applies_to": "organic",
+          "url": "https://www.socialmediatoday.com/news/tiktok-implements-five-hashtag-limit-per-post/757857/",
+          "source_date": "2025-08",
+          "checked": "2026-11-29",
+          "note": "сообщение СМИ о предупреждении в приложении; TikTok официального объяснения не дал, в справке не найдено"
+        },
+        "title_max_chars": {
+          "value": null,
+          "unit": null,
+          "status": "unconfirmed",
+          "applies_to": "both",
+          "url": null,
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "отдельного заголовка в найденных источниках нет"
+        },
+        "video_max_duration_s": {
+          "value": 3600,
+          "unit": "s",
+          "status": "official",
+          "applies_to": "both",
+          "url": "https://www.tiktok.com/support/faq_detail?id=7581821547946580492",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "английская версия справки: загрузка до 60 мин, съёмка в приложении до 10 мин; русская версия той же страницы при проверке называла другие числа (60 с и 3 мин), ориентируйтесь на то, что показывает приложение"
+        },
+        "view_definition": {
+          "value": "Для рекламы просмотр засчитывается, когда ролик начал воспроизводиться; повторы того же показа не считаются. Для органики определение не опубликовано",
+          "unit": null,
+          "status": "official",
+          "applies_to": "ads",
+          "url": "https://ads.tiktok.com/help/article/video-play?lang=en",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "определение справки рекламного кабинета; мнения «с первой секунды», «повторы считаются» не подтверждены"
+        },
+        "early_retention_metric": {
+          "value": "Retention rate: доля ролика, которую посмотрели зрители, кривая по секундам; пороговых норм нет",
+          "unit": null,
+          "status": "official",
+          "applies_to": "both",
+          "url": "https://www.tiktok.com/creator-academy/en/article/tool-analytics-intro",
+          "source_date": "2026-10-13",
+          "checked": "2026-11-29",
+          "note": "метрики автора в TikTok Studio; «удержание на 3 с» отдельной метрикой в описании не найдено"
+        },
+        "automated_collection": {
+          "value": "запрещён: нельзя использовать автоматические скрипты для сбора информации (ROW); в США запрещены scrape/crawl/export без письменного одобрения",
+          "unit": null,
+          "status": "official",
+          "applies_to": "both",
+          "url": "https://www.tiktok.com/legal/page/row/terms-of-service/en",
+          "source_date": "2025-12-01",
+          "checked": "2026-11-29",
+          "note": "условия использования; региональные версии (ЕЭЗ, США) тоже запрещают"
+        },
+        "video_max_duration_s_api": {
+          "value": 600,
+          "unit": "s",
+          "status": "official",
+          "applies_to": "both",
+          "url": "https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "публикация через API: до 10 мин"
+        },
+        "hashtags_max_api": {
+          "value": null,
+          "unit": null,
+          "status": "unconfirmed",
+          "applies_to": "both",
+          "url": null,
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "не найдено"
+        }
+      }
+    },
+    "reels": {
+      "name": "Instagram Reels",
+      "facts": {
+        "safe_zone_top_px": {
+          "value": 269,
+          "unit": "px",
+          "status": "derived",
+          "applies_to": "ads",
+          "url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "официально в процентах: не менее 14% сверху; пиксели пересчитаны на 1080x1920"
+        },
+        "safe_zone_bottom_px": {
+          "value": 672,
+          "unit": "px",
+          "status": "derived",
+          "applies_to": "ads",
+          "url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "не менее 35% снизу (пересчёт); с дисклеймером 40% = 768 px"
+        },
+        "safe_zone_left_px": {
+          "value": 65,
+          "unit": "px",
+          "status": "derived",
+          "applies_to": "ads",
+          "url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "не менее 6% с боков (пересчёт)"
+        },
+        "safe_zone_right_px": {
+          "value": 65,
+          "unit": "px",
+          "status": "derived",
+          "applies_to": "ads",
+          "url": "https://www.facebook.com/business/ads-guide/update/video/instagram-reels",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "не менее 6% с боков (пересчёт)"
+        },
+        "safe_zone_right_lower_px": {
+          "value": null,
+          "unit": null,
+          "status": "unconfirmed",
+          "applies_to": "both",
+          "url": null,
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "для Reels не указано"
+        },
+        "safe_zone_right_lower_from_y_px": {
+          "value": null,
+          "unit": null,
+          "status": "unconfirmed",
+          "applies_to": "both",
+          "url": null,
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "для Reels не указано"
+        },
+        "caption_max_chars": {
+          "value": 2200,
+          "unit": "chars",
+          "status": "official",
+          "applies_to": "organic",
+          "url": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "лимит из документации API публикации"
+        },
+        "caption_visible_chars": {
+          "value": null,
+          "unit": null,
+          "status": "unconfirmed",
+          "applies_to": "both",
+          "url": null,
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "для органики не найдено («125 символов» — неподтверждённое мнение)"
+        },
+        "hashtags_max": {
+          "value": 5,
+          "unit": "count",
+          "status": "official",
+          "applies_to": "organic",
+          "url": "https://help.instagram.com/351460621611097",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "справка: до 5 тегов; документация API называет другое значение (hashtags_max_api): источники противоречат друг другу"
+        },
+        "title_max_chars": {
+          "value": null,
+          "unit": null,
+          "status": "unconfirmed",
+          "applies_to": "both",
+          "url": null,
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "отдельного заголовка у Reels нет в найденных источниках"
+        },
+        "video_max_duration_s": {
+          "value": 1200,
+          "unit": "s",
+          "status": "official",
+          "applies_to": "both",
+          "url": "https://help.instagram.com/225190788256708",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "справка: до 20 мин; Reels длиннее 3 мин не рекомендуются новой аудитории; документация API называет другое значение (video_max_duration_s_api)"
+        },
+        "view_definition": {
+          "value": "Сколько раз контент был воспроизведён или показан",
+          "unit": null,
+          "status": "official",
+          "applies_to": "both",
+          "url": "https://help.instagram.com/788388387972460",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "формулировка справки о метрике Views (раскатывается постепенно); в справке Edits повторы входят, в справке про счётчик reel в профиле нет: источники расходятся"
+        },
+        "early_retention_metric": {
+          "value": "Skip rate: доля просмотров, смахнутых в первые 3 с (initial views), оценочная метрика; нормативов нет",
+          "unit": null,
+          "status": "official",
+          "applies_to": "both",
+          "url": "https://developers.facebook.com/documentation/instagram-platform/reference/instagram-media/insights",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "документация API; в справке метрика описана как оценочная и в разработке"
+        },
+        "automated_collection": {
+          "value": "запрещён: нельзя собирать информацию автоматически без явного разрешения, в том числе под своим входом",
+          "unit": null,
+          "status": "official",
+          "applies_to": "both",
+          "url": "https://help.instagram.com/581066165581870",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "условия использования"
+        },
+        "video_max_duration_s_api": {
+          "value": 900,
+          "unit": "s",
+          "status": "official",
+          "applies_to": "both",
+          "url": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "API публикации: 3 с - 15 мин; расходится со справкой (20 мин)"
+        },
+        "hashtags_max_api": {
+          "value": 30,
+          "unit": "count",
+          "status": "official",
+          "applies_to": "organic",
+          "url": "https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "API: 30 хэштегов и 20 упоминаний; расходится со справкой (5)"
+        },
+        "caption_max_chars_in_app": {
+          "value": null,
+          "unit": null,
+          "status": "unconfirmed",
+          "applies_to": "both",
+          "url": null,
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "не найдено"
+        }
+      }
+    },
+    "shorts": {
+      "name": "YouTube Shorts",
+      "facts": {
+        "safe_zone_top_px": {
+          "value": 288,
+          "unit": "px",
+          "status": "official",
+          "applies_to": "ads",
+          "url": "https://support.google.com/google-ads/answer/13547298",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "вертикальная реклама YouTube"
+        },
+        "safe_zone_bottom_px": {
+          "value": 672,
+          "unit": "px",
+          "status": "official",
+          "applies_to": "ads",
+          "url": "https://support.google.com/google-ads/answer/13547298",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "вертикальная реклама YouTube"
+        },
+        "safe_zone_left_px": {
+          "value": 48,
+          "unit": "px",
+          "status": "official",
+          "applies_to": "ads",
+          "url": "https://support.google.com/google-ads/answer/13547298",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "вертикальная реклама YouTube"
+        },
+        "safe_zone_right_px": {
+          "value": 192,
+          "unit": "px",
+          "status": "official",
+          "applies_to": "ads",
+          "url": "https://support.google.com/google-ads/answer/13547298",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "вертикальная реклама YouTube"
+        },
+        "safe_zone_right_lower_px": {
+          "value": null,
+          "unit": null,
+          "status": "unconfirmed",
+          "applies_to": "both",
+          "url": null,
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "для Shorts не указано"
+        },
+        "safe_zone_right_lower_from_y_px": {
+          "value": null,
+          "unit": null,
+          "status": "unconfirmed",
+          "applies_to": "both",
+          "url": null,
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "для Shorts не указано"
+        },
+        "caption_max_chars": {
+          "value": 5000,
+          "unit": "chars",
+          "status": "official",
+          "applies_to": "both",
+          "url": "https://support.google.com/youtube/answer/57404",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "длина описания (не заголовка)"
+        },
+        "caption_visible_chars": {
+          "value": null,
+          "unit": null,
+          "status": "unconfirmed",
+          "applies_to": "both",
+          "url": null,
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "видимая часть описания в найденных источниках не названа"
+        },
+        "hashtags_max": {
+          "value": 60,
+          "unit": "count",
+          "status": "official",
+          "applies_to": "both",
+          "url": "https://support.google.com/youtube/answer/6390658",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "если хэштегов больше 60, игнорируются все; над заголовком показываются до 3 из описания"
+        },
+        "title_max_chars": {
+          "value": 100,
+          "unit": "chars",
+          "status": "official",
+          "applies_to": "both",
+          "url": "https://support.google.com/youtube/answer/57404",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "справка: «Viewers may only see part of your title» без числа (https://support.google.com/youtube/answer/12340300)"
+        },
+        "video_max_duration_s": {
+          "value": 180,
+          "unit": "s",
+          "status": "official",
+          "applies_to": "both",
+          "url": "https://support.google.com/youtube/answer/15424877",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "вертикальное или квадратное видео до 3 мин, загруженное с 15.10.2024"
+        },
+        "view_definition": {
+          "value": "Просмотр засчитывается, когда видео начало воспроизводиться, во всех форматах; у Shorts с 31.03.2025 это старт или повтор без минимального времени",
+          "unit": null,
+          "status": "official",
+          "applies_to": "both",
+          "url": "https://support.google.com/youtube/answer/2991785",
+          "source_date": "2026-11",
+          "checked": "2026-11-29",
+          "note": "с ноября 2026 публичные счётчики включают co-views; прежняя метрика просмотров стала Engaged views (https://support.google.com/youtube/answer/12220281)"
+        },
+        "early_retention_metric": {
+          "value": "Stayed to watch / Engaged views: остались дольше «initial seconds» (число секунд не раскрыто); средняя длительность и % просмотра считаются только по engaged views",
+          "unit": null,
+          "status": "official",
+          "applies_to": "both",
+          "url": "https://support.google.com/youtube/answer/12220281",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "поэтому средний % просмотра у Shorts нельзя читать как среднее по всем, кому показали"
+        },
+        "automated_collection": {
+          "value": "запрещён: нельзя использовать автоматические средства (роботы, скрейперы), кроме поисковиков по robots.txt или с письменного разрешения",
+          "unit": null,
+          "status": "official",
+          "applies_to": "both",
+          "url": "https://www.youtube.com/t/terms",
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "условия использования"
+        },
+        "video_max_duration_s_api": {
+          "value": null,
+          "unit": null,
+          "status": "unconfirmed",
+          "applies_to": "both",
+          "url": null,
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "не найдено"
+        },
+        "hashtags_max_api": {
+          "value": null,
+          "unit": null,
+          "status": "unconfirmed",
+          "applies_to": "both",
+          "url": null,
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "не найдено"
+        },
+        "caption_max_chars_in_app": {
+          "value": null,
+          "unit": null,
+          "status": "unconfirmed",
+          "applies_to": "both",
+          "url": null,
+          "source_date": null,
+          "checked": "2026-11-29",
+          "note": "не найдено"
+        }
+      }
+    }
+  }
+}
