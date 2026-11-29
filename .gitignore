@@ -32,3 +32,4 @@ __pycache__/
 !examples/script_en.txt
 !examples/caption.txt
 !examples/profile.example.md
+!docs/frame-zones.png

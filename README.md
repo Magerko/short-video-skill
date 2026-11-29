@@ -1,87 +1,170 @@
 # short-video
 
-Скилл для Claude Code: анализ и подготовка коротких вертикальных роликов под TikTok, Instagram Reels и YouTube Shorts.
-Русский и английский. Один скилл с шестью режимами, скрипты на Python 3.10+ без внешних зависимостей и без сети.
+**Проверяет сценарий, кадр и подпись до публикации и честно разбирает статистику после.**
+TikTok, Instagram Reels, YouTube Shorts. Понимает русский. Без баллов виральности.
 
-Идея родилась из набора скиллов [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) (MIT); код и тексты оттуда не заимствованы.
+[![tests](https://github.com/Magerko/short-video-skill/actions/workflows/tests.yml/badge.svg)](https://github.com/Magerko/short-video-skill/actions/workflows/tests.yml)
+· скилл для Claude Code · Python 3.10+ без зависимостей и без сети · MIT · [English](#english)
 
-## Чем отличается
+## Что вы получите
 
-- Русский полностью: слоги, числа («12K», «3,5 млн», «12 000 ₽»), аббревиатуры, кириллические имена в проверке конкретики.
-- Нет сводных баллов и прогнозов. Скрипт говорит, что нашёл, почему это может быть проблемой, и на каких данных.
-- Каждый факт о платформе лежит в `skills/short-video/data/platforms.json` вместе со статусом (`official`, `unconfirmed`, `derived`), датой проверки и ссылкой на источник;
-  дата самого источника указана там, где она известна. Нет подтверждённого значения: пишется «официально не указано». Проверено больше 120 дней назад: помечается «УСТАРЕЛО».
-- Гипотезы проверяются на ваших данных: ранговая корреляция Спирмена с перестановочным p-значением и поправкой Холма. Мало роликов: честно «данных мало» (при n < 12 корреляции не считаются вообще).
-- Три платформы, считаются раздельно. Стиль не навязывается: правила автора берутся из вашего `profile.md`.
+| Вопрос | Ответ скилла |
+|---|---|
+| Сколько займёт этот сценарий? | Хронометраж до съёмки, диапазоном, по слогам русской речи |
+| Что не так с началом? | Конкретное замечание с причиной, а не «хук 82/100» |
+| Не закроют ли текст кнопки? | Разметка интерфейса прямо на вашем кадре |
+| Почему ролик набрал больше других? | Сравнение с вашей же медианой и проверка, не случайна ли связь. Причину не выдумывает |
+| Что работает в нише? | Чужие ролики относительно медианы их же аккаунтов |
+| Правда, что нужно 5 хэштегов? | Что подтверждено площадкой, что нет, с датой проверки |
 
-## Режимы
+## Как это выглядит
 
-| Режим | Скрипт | Что делает |
-|---|---|---|
-| audit | `scripts/audit.py` | кратность к медиане остальных роликов, доли, связь метрик с просмотрами, диагноз по ролику относительно собственных медиан |
-| niche | `scripts/niche.py` | ролики чужих аккаунтов: кратность к медиане аккаунта, форма хука, верхняя и нижняя трети |
-| script | `scripts/script_check.py` | хронометраж по слогам (диапазон), замечания с причинами, калибровка темпа по расшифровкам |
-| frame | `scripts/safezone.py` | перекрытие блока зонами интерфейса на 1080×1920, PNG-разметка, наложение на кадр через ffmpeg |
-| caption | `scripts/caption.py` | длина подписи, хэштеги, видимая часть по данным платформ |
-| collect | `references/collect.md` | как собрать данные: экспорт, скриншоты, ручная таблица; браузер только для своего кабинета и только с предупреждением |
+Примеры ниже — настоящий вывод скриптов на выдуманных данных. Длинный вывод сокращён.
+
+### Сценарий
+
+> Всем привет! Сегодня я расскажу вам об одной очень интересной вещи, о которой мало кто знает.
+> Я подключил внешнюю видеокарту за 25 000 рублей к старому ноутбуку. Игра пошла в 2 раза быстрее.
+
+```
+Оценка длительности: 9,5–12,9 с
+  0:00,0  «Всем привет!»
+  0:00,6  «Сегодня я расскажу вам об одной очень интересной вещи, о которой мало кто знает.»
+  0:05,2  «Я подключил внешнюю видеокарту за 25 000 рублей к старому ноутбуку.»
+  0:09,5  «Игра пошла в 2 раза быстрее.»
+
+  [хук] начало с приветствия или «в этом видео» отодвигает суть.
+  [хук] в первом предложении не нашлось числа, имени или названия.
+```
+
+До сути зритель ждёт пять секунд. Переписываем:
+
+> Я ускорил старый ноутбук в 2 раза. Внешняя видеокарта за 25 000 рублей подключается одним проводом.
+
+```
+Оценка длительности: 5,3–7,1 с
+Замечаний нет.
+```
+
+### Кадр
+
+![Слева заголовок попал под интерфейс TikTok, справа он в свободной зоне](docs/frame-zones.png)
+
+```
+слева:   «заголовок»: перекрывает нижнюю зону, 100 % площади блока
+справа:  «заголовок»: заданные зоны не перекрывает
+```
+
+Площадки публикуют такие зоны только для рекламы. Для обычных роликов это ориентир, и скрипт об этом пишет.
+
+### Статистика
+
+```
+репосты на просмотр                     n=26  ρ=-0,43  p=0,028  p(Холм)=0,304  → не подтверждена после поправки
+подписки на просмотр                    n=26  ρ=-0,38  p=0,064  p(Холм)=0,644  → не подтверждена после поправки
+среднее время просмотра / длительность  n=26  ρ=0,36   p=0,071  p(Холм)=0,644  → не подтверждена после поправки
+```
+
+Первая строка выглядит открытием: p меньше 0,05. Но проверено одиннадцать метрик, и одна из них легко «сработает» случайно.
+Скрипт делает поправку на число проверок и не даёт принять совпадение за правило.
+
+## Для кого
+
+- Авторы, которые пишут сценарии и хотят проверить их до съёмки.
+- SMM-специалисты и монтажёры, которые ведут несколько аккаунтов.
+
+Не подойдёт, если нужны прогноз просмотров, автосбор статистики или кнопка «сделай вирусное».
+Связи метрик с просмотрами считаются от 12 роликов на площадке.
 
 ## Установка
 
 ```
 git clone https://github.com/Magerko/short-video-skill
+mkdir -p ~/.claude/skills
 cp -r short-video-skill/skills/short-video ~/.claude/skills/short-video
 ```
 
-(или в `.claude/skills/` проекта). Нужен Python 3.10+. `ffmpeg` нужен только для `safezone.py --frame`.
+Нужны Claude Code и Python 3.10+. `ffmpeg` нужен только для разметки на кадре из видео.
 
-## Быстрый старт
+Дальше обычными словами в Claude Code:
+
+- «Проверь сценарий: сколько он займёт и что с хуком»
+- «Посмотри, не закроет ли интерфейс TikTok заголовок в этом видео»
+- «Разбери статистику моих роликов из этой таблицы»
+
+Как собрать таблицу: [collect.md](skills/short-video/references/collect.md).
+
+## Режимы
+
+| Режим | Что делает | Подробно |
+|---|---|---|
+| `script` | хронометраж, замечания к хуку и тексту, калибровка темпа | [script.md](skills/short-video/references/script.md) |
+| `frame` | перекрытие блоков зонами интерфейса, разметка на кадре | [frame.md](skills/short-video/references/frame.md) |
+| `caption` | длина подписи, хэштеги, видимая часть | [caption.md](skills/short-video/references/caption.md) |
+| `audit` | ваши ролики: кратность к медиане, доли, связи метрик | [audit.md](skills/short-video/references/audit.md) |
+| `niche` | чужие ролики: кратность к медиане аккаунта, формы хуков | [niche.md](skills/short-video/references/niche.md) |
+| `collect` | как получить данные: экспорт, скриншоты, ручная таблица | [collect.md](skills/short-video/references/collect.md) |
+
+Расхожие советы и что из них подтверждено: [myths.md](skills/short-video/references/myths.md).
+
+<details>
+<summary>Запуск скриптов без Claude Code</summary>
 
 Из корня клона:
 
 ```
-cd short-video-skill
+python skills/short-video/scripts/script_check.py examples/script_ru.txt
+python skills/short-video/scripts/safezone.py --platform tiktok --box 80,1500,920,200
+python skills/short-video/scripts/caption.py examples/caption.txt --platform tiktok
 python skills/short-video/scripts/audit.py examples/synthetic_stats.tsv --as-of 2026-11-29
 python skills/short-video/scripts/niche.py examples/synthetic_niche.tsv
-python skills/short-video/scripts/script_check.py examples/script_ru.txt
-python skills/short-video/scripts/caption.py examples/caption.txt --platform tiktok
 ```
 
-После установки в `~/.claude/skills` те же скрипты лежат в `~/.claude/skills/short-video/scripts/`; свои файлы и профиль указывайте полными путями
-(`--profile /полный/путь/profile.md`). У каждого скрипта есть `--json`; ошибки печатаются как «Ошибка: …» с кодом возврата 2.
+У каждого скрипта есть `--json`. Ошибки печатаются как «Ошибка: …» с кодом возврата 2.
+Профиль автора: `--profile /полный/путь/profile.md` (пример: `examples/profile.example.md`).
 
-## Приватность данных
+</details>
 
-`.gitignore` исключает типичные форматы данных пользователя (таблицы, архивы, изображения, видео, JSON, текстовые файлы, `profile.md`, `.env`),
-а в разрешённый список входят только синтетические примеры и данные скилла. Это страховка, а не гарантия: перед коммитом смотрите `git status`.
-Папка `examples/` содержит только синтетические данные.
+## Насколько этому можно верить
 
-## Проверка
+- **Хронометраж.** Темп по умолчанию (6,4 слога/с) откалиброван на русской речи одного диктора; на дублях, не участвовавших в калибровке, медианная ошибка около 7 %.
+  Для своего голоса и для английского запустите `script_check.py --calibrate`.
+- **Статистика.** Ранговая корреляция Спирмена, перестановочное p, поправка Холма. Связь — не причина; доли «на просмотр» зависят от самих просмотров.
+- **Факты о площадках** лежат в [platforms.json](skills/short-video/data/platforms.json) со статусом, датой проверки и ссылкой там, где есть источник.
+  Нет подтверждения — «официально не указано». Проверено больше 120 дней назад — «УСТАРЕЛО».
+- **Форма хука** определяется по словам-маркерам и грубо; доля нераспознанных печатается.
+- **Замечания к тексту** — места для проверки. Бывают и лишние, решает автор.
+
+## Приватность
+
+Скрипты работают без сети. `.gitignore` отсекает таблицы, скриншоты, видео и профиль, но это страховка: перед коммитом смотрите `git status`.
+В `examples/` только синтетические данные.
+
+## Тесты
 
 ```
 python -m unittest discover -s tests
 ```
 
-CI запускает тесты на Python 3.10 и 3.13, Ubuntu и Windows.
+CI: Python 3.10 и 3.13, Ubuntu и Windows.
 
-## Как откалиброван хронометраж
+## Откуда идея
 
-Темп речи по умолчанию (6,4 слога/с) откалиброван на русской речи одного диктора; на отложенных дублях медианная ошибка длительности около 7 %.
-Для своего голоса и для английского запускайте `script_check.py --calibrate`. Подробности и ограничения: `skills/short-video/references/script.md`.
-
-## Ограничения
-
-- Корреляция не причина; доли «на просмотр» зависят от самих просмотров.
-- Форма хука определяется по словам-маркерам и грубо; доля «не распознано» печатается.
-- Данные платформ меняются; всё старше 120 дней перепроверяйте по ссылкам в `platforms.json`. Числа безопасных зон официальны только для рекламы.
-- Скрипты ничего не скачивают и не обращаются к сети. Условия платформ ограничивают автоматический сбор данных; скилл его не делает.
+Из набора [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) (MIT). Код и тексты оттуда не заимствованы.
 
 ## English
 
-A single Claude Code skill for analysing and preparing short vertical videos (TikTok, Instagram Reels, YouTube Shorts), Russian and English.
-Standard library only, offline, Python 3.10+. Six modes: `audit` (your own stats: ratios to your own median, Spearman with a permutation p and Holm correction,
-"not enough data" below 12 videos), `niche` (captured videos from other accounts, hook forms), `script` (syllable-based timing as a range, remarks with reasons,
-calibration from word-level Whisper transcripts), `frame` (safe-zone overlap on 1080x1920, PNG overlay, ffmpeg frame overlay), `caption` (length, hashtags, visible part),
-`collect` (how to gather data without scraping). No scores and no predictions; every platform fact in `skills/short-video/data/platforms.json` carries a status, a check date and
-a source URL (the source's own date where known), and anything older than 120 days is flagged. Safe-zone numbers are official for ads only.
+**Checks your script, frame and caption before you post, and reads your stats honestly afterwards.**
+TikTok, Instagram Reels, YouTube Shorts; Russian and English. A Claude Code skill: standard library only, offline, Python 3.10+. No virality scores, no predictions.
+
+- `script`: syllable-based timing as a range, remarks with reasons, calibration from word-level Whisper transcripts. The default pace is tuned to one Russian speaker; calibrate for English.
+- `frame`: overlap of your text with platform UI zones, drawn on your own frame. Zone numbers are official for ads only.
+- `caption`: length, hashtags, visible part.
+- `audit`: your videos against your own median; Spearman with a permutation p and Holm correction, skipped below 12 videos.
+- `niche`: other accounts' videos against their own medians, hook forms.
+- `collect`: how to gather data by export, screenshots or by hand.
+
+Every platform fact carries a status, a check date and, where one exists, a source URL; anything older than 120 days is flagged. Script output is in Russian.
+
+Install: clone the repo and copy `skills/short-video` to `~/.claude/skills/`. Tests: `python -m unittest discover -s tests`. MIT.
 The idea came from Jakeschincariol/instagram-agent-skill (MIT); no code or text was copied.
-Install: `git clone https://github.com/Magerko/short-video-skill`, then copy `skills/short-video` to `~/.claude/skills/`. Tests: `python -m unittest discover -s tests`. Licence: MIT.
